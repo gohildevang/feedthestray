@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donate Now - FeedTheStrays | Support Street Dogs with Your Donation</title>
+    <meta name="description" content="Donate to feed street dogs in India. Choose your donation amount and help provide food and care for homeless dogs. Every contribution saves lives.">
+    <meta name="keywords" content="donate street dogs, feed stray dogs donation, support homeless dogs India, animal welfare donation, dog feeding charity">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <svg width="50" height="50" viewBox="0 0 50 50" class="logo-svg">
+                    <!-- Dog silhouette -->
+                    <path d="M25 8c-2 0-4 1-5 3l-3 1c-1 0-2 1-2 2v2c0 1 1 2 2 2h1v3c0 3 2 5 5 5h6c3 0 5-2 5-5v-3h1c1 0 2-1 2-2v-2c0-1-1-2-2-2l-3-1c-1-2-3-3-5-3z" fill="#4ecdc4"/>
+                    <!-- Heart -->
+                    <path d="M35 15c-2-2-5-2-7 0l-3 3-3-3c-2-2-5-2-7 0-2 2-2 5 0 7l10 10 10-10c2-2 2-5 0-7z" fill="#ff6b6b"/>
+                    <!-- Food bowl -->
+                    <ellipse cx="25" cy="38" rx="12" ry="4" fill="#ffa500"/>
+                    <ellipse cx="25" cy="36" rx="10" ry="3" fill="#ffb84d"/>
+                    <!-- Paw prints -->
+                    <circle cx="12" cy="20" r="2" fill="#4ecdc4" opacity="0.6"/>
+                    <circle cx="8" cy="24" r="1.5" fill="#4ecdc4" opacity="0.6"/>
+                    <circle cx="16" cy="24" r="1.5" fill="#4ecdc4" opacity="0.6"/>
+                </svg>
+                <span class="logo-text">FeedTheStrays</span>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="donate.html" class="active">Donate</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-hero">
+        <div class="container">
+            <h1 class="fade-in">Make a Difference Today</h1>
+            <p class="fade-in-delay">Your donation provides food, care, and hope to street dogs across India</p>
+        </div>
+    </section>
+
+    <section class="donation-summary">
+        <div class="container">
+            <div class="summary-card">
+                <h2>Our Impact So Far</h2>
+                <div class="summary-stats">
+                    <div class="summary-stat">
+                        <h3 id="totalDonations">₹52,450</h3>
+                        <p>Total Donations Received</p>
+                    </div>
+                    <div class="summary-stat">
+                        <h3 id="dogsHelped">2,847</h3>
+                        <p>Dogs Fed This Month</p>
+                    </div>
+                    <div class="summary-stat">
+                        <h3 id="totalDonors">163</h3>
+                        <p>Generous Donors</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="donation-form-section">
+        <div class="container">
+            <div class="donation-grid">
+                <div class="donation-images">
+                    <img src="https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_1280.jpg" alt="Street puppy needing help" class="donation-img">
+                    <img src="https://cdn.pixabay.com/photo/2018/03/31/06/31/dog-3277416_1280.jpg" alt="Dogs being fed" class="donation-img">
+                    <img src="https://cdn.pixabay.com/photo/2017/09/25/13/12/dog-2785074_1280.jpg" alt="Happy rescued dog" class="donation-img">
+                </div>
+                
+                <div class="donation-form-container">
+                    <h2>Choose Your Donation Amount</h2>
+                    <form id="donationForm" class="donation-form">
+                        <div class="donation-options">
+                            <div class="donation-option" data-amount="10">
+                                <h3>₹10</h3>
+                                <p>1 meal for a dog</p>
+                            </div>
+                            <div class="donation-option" data-amount="15">
+                                <h3>₹15</h3>
+                                <p>1.5 meals + water</p>
+                            </div>
+                            <div class="donation-option" data-amount="20">
+                                <h3>₹20</h3>
+                                <p>2 meals + treats</p>
+                            </div>
+                            <div class="donation-option custom-option">
+                                <h3>Custom</h3>
+                                <p>Your choice</p>
+                            </div>
+                        </div>
+
+                        <div class="form-group custom-amount-group" style="display: none;">
+                            <label for="customAmount">Enter Custom Amount (₹)</label>
+                            <input type="number" id="customAmount" name="customAmount" min="1" placeholder="Enter amount">
+                        </div>
+
+                        <div class="selected-amount">
+                            <h3>Selected Amount: ₹<span id="selectedAmount">10</span></h3>
+                        </div>
+
+                        <h3>Your Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorName">Full Name *</label>
+                                <input type="text" id="donorName" name="donorName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorAge">Age</label>
+                                <input type="number" id="donorAge" name="donorAge" min="1" max="120">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorEmail">Email Address *</label>
+                                <input type="email" id="donorEmail" name="donorEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorPhone">Phone Number</label>
+                                <input type="tel" id="donorPhone" name="donorPhone">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="donorCountry">Country</label>
+                                <select id="donorCountry" name="donorCountry">
+                                    <option value="India">India</option>
+                                    <option value="USA">USA</option>
+                                    <option value="UK">UK</option>
+                                    <option value="Canada">Canada</option>
+                                    <option value="Australia">Australia</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="donorState">State/Province</label>
+                                <input type="text" id="donorState" name="donorState" placeholder="Enter your state">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary donate-btn">
+                            Donate ₹<span id="donateButtonAmount">10</span> Now
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="donation-impact">
+        <div class="container">
+            <h2 class="section-title">What Your Donation Achieves</h2>
+            <div class="impact-examples">
+                <div class="impact-example">
+                    <img src="https://cdn.pixabay.com/photo/2019/08/19/07/45/corgi-4415649_1280.jpg" alt="Dog eating">
+                    <h3>₹10 Donation</h3>
+                    <p>Provides one nutritious meal for a street dog, including dry food and fresh water.</p>
+                </div>
+                <div class="impact-example">
+                    <img src="https://cdn.pixabay.com/photo/2018/05/11/08/11/dog-3389729_1280.jpg" alt="Multiple dogs">
+                    <h3>₹50 Donation</h3>
+                    <p>Feeds 5 dogs for a day or provides basic medical treatment for one injured dog.</p>
+                </div>
+                <div class="impact-example">
+                    <img src="https://cdn.pixabay.com/photo/2017/07/25/01/22/cat-2536662_1280.jpg" alt="Healthy dog">
+                    <h3>₹100 Donation</h3>
+                    <p>Supports a dog for a week with food, water, and basic healthcare needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2>Thank You for Your Donation!</h2>
+                <p>Dear <span id="successName"></span>,</p>
+                <p>Your generous donation of ₹<span id="successAmount"></span> will help feed and care for street dogs in need.</p>
+                <p>You will receive a confirmation email shortly with your donation details.</p>
+                <div class="success-actions">
+                    <button class="btn btn-primary" onclick="closeModal()">Continue</button>
+                    <button class="btn" onclick="window.location.href='index.html'">Back to Home</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FeedTheStrays</h3>
+                    <p>Dedicated to feeding and caring for street dogs across India.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact</h3>
+                    <p>Email: info@feedthestrays.org</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FeedTheStrays. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <style>
+        .page-hero {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .donation-summary {
+            padding: 60px 0;
+            background: #f8f9fa;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .summary-stat h3 {
+            font-size: 2.5rem;
+            color: #4ecdc4;
+            margin-bottom: 0.5rem;
+        }
+
+        .donation-form-section {
+            padding: 80px 0;
+        }
+
+        .donation-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .donation-images {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .donation-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .donation-img:hover {
+            transform: scale(1.05);
+        }
+
+        .donation-form-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .donation-form h2 {
+            color: #333;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .selected-amount {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: #f0fdfc;
+            border-radius: 10px;
+            border: 2px solid #4ecdc4;
+        }
+
+        .selected-amount h3 {
+            color: #4ecdc4;
+            margin: 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .donate-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2rem;
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .donate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+        }
+
+        .donation-impact {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .impact-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .impact-example {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .impact-example img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .impact-example h3 {
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 0;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #aaa;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .success-content {
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .success-content h2 {
+            color: #4ecdc4;
+            margin-bottom: 1rem;
+        }
+
+        .success-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .donation-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .donation-images {
+                order: 2;
+            }
+
+            .page-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+    <!-- Razorpay Payment Gateway Script -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        // *** RAZORPAY CONFIGURATION ***
+        const RAZORPAY_CONFIG = {
+            KEY_ID: 'rzp_test_RQzfg3fu80yr5q',
+            CURRENCY: 'INR',
+            COMPANY_NAME: 'FeedTheStrays',
+            DESCRIPTION: 'Donation for Street Dogs',
+            IMAGE: 'https://cdn.pixabay.com/photo/2016/12/13/05/15/puppy-1903313_1280.jpg'
+        };
+
+        let selectedAmount = 10;
+
+        // Donation option selection
+        document.querySelectorAll('.donation-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.donation-option').forEach(opt => opt.classList.remove('selected'));
+                this.classList.add('selected');
+                
+                if (this.classList.contains('custom-option')) {
+                    document.querySelector('.custom-amount-group').style.display = 'block';
+                    document.getElementById('customAmount').focus();
+                } else {
+                    document.querySelector('.custom-amount-group').style.display = 'none';
+                    selectedAmount = parseInt(this.dataset.amount);
+                    updateSelectedAmount();
+                }
+            });
+        });
+
+        // Custom amount input
+        document.getElementById('customAmount').addEventListener('input', function() {
+            selectedAmount = parseInt(this.value) || 0;
+            updateSelectedAmount();
+        });
+
+        function updateSelectedAmount() {
+            document.getElementById('selectedAmount').textContent = selectedAmount;
+            document.getElementById('donateButtonAmount').textContent = selectedAmount;
+        }
+
+        // Generate unique order ID
+        function generateOrderId() {
+            return 'FTS_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        // Create Razorpay order and initiate payment
+        async function initiateRazorpayPayment(donorData) {
+            try {
+                // For demo without backend, create order directly
+                const options = {
+                    "key": RAZORPAY_CONFIG.KEY_ID,
+                    "amount": selectedAmount * 100, // Amount in paise
+                    "currency": RAZORPAY_CONFIG.CURRENCY,
+                    "name": RAZORPAY_CONFIG.COMPANY_NAME,
+                    "description": RAZORPAY_CONFIG.DESCRIPTION,
+                    "image": RAZORPAY_CONFIG.IMAGE,
+                    "handler": function (response) {
+                        // Payment successful
+                        console.log('Payment successful:', response);
+                        showSuccessModal(donorData.name);
+                    },
+                    "prefill": {
+                        "name": donorData.name,
+                        "email": donorData.email,
+                        "contact": donorData.phone || '9999999999'
+                    },
+                    "notes": {
+                        "donation_type": "street_dogs",
+                        "donor_age": donorData.age || 'Not specified'
+                    },
+                    "theme": {
+                        "color": "#4ecdc4"
+                    },
+                    "config": {
+                        "display": {
+                            "blocks": {
+                                "card": {
+                                    "name": "Pay using Card",
+                                    "instruments": [
+                                        {
+                                            "method": "card"
+                                        }
+                                    ]
+                                },
+                                "netbanking": {
+                                    "name": "Netbanking",
+                                    "instruments": [
+                                        {
+                                            "method": "netbanking"
+                                        }
+                                    ]
+                                },
+                                "upi": {
+                                    "name": "UPI",
+                                    "instruments": [
+                                        {
+                                            "method": "upi"
+                                        }
+                                    ]
+                                }
+                            },
+                            "sequence": ["card", "netbanking", "upi"],
+                            "preferences": {
+                                "show_default_blocks": true
+                            }
+                        }
+                    },
+                    "modal": {
+                        "ondismiss": function() {
+                            console.log('Payment cancelled by user');
+                        }
+                    }
+                };
+
+                if (window.Razorpay) {
+                    const rzp = new Razorpay(options);
+                    rzp.open();
+                } else {
+                    throw new Error('Razorpay not loaded');
+                }
+            } catch (error) {
+                console.error('Payment error:', error);
+                alert('Payment could not be initiated. Please try again.');
+            }
+        }
+
+        function showSuccessModal(donorName) {
+            // Update success modal
+            document.getElementById('successName').textContent = donorName;
+            document.getElementById('successAmount').textContent = selectedAmount;
+            
+            // Update total donations (simulate)
+            const currentTotal = parseInt(document.getElementById('totalDonations').textContent.replace('₹', '').replace(',', ''));
+            const newTotal = currentTotal + selectedAmount;
+            document.getElementById('totalDonations').textContent = '₹' + newTotal.toLocaleString();
+            
+            // Show success modal
+            document.getElementById('successModal').style.display = 'block';
+        }
+
+        // Form submission with Razorpay integration
+        document.getElementById('donationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('donorName').value;
+            const email = document.getElementById('donorEmail').value;
+            const phone = document.getElementById('donorPhone').value;
+            const age = document.getElementById('donorAge').value;
+            
+            if (!name || !email || selectedAmount <= 0) {
+                alert('Please fill in all required fields and select a valid donation amount.');
+                return;
+            }
+
+            // Validate amount
+            if (selectedAmount < 1) {
+                alert('Minimum donation amount is ₹1');
+                return;
+            }
+
+            const donorData = { name, email, phone, age };
+            
+            // Show loading state
+            const submitBtn = document.querySelector('.donate-btn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = 'Opening Payment...';
+            submitBtn.disabled = true;
+            
+            // Small delay to show loading state
+            setTimeout(() => {
+                try {
+                    initiateRazorpayPayment(donorData);
+                } catch (error) {
+                    console.error('Payment initiation failed:', error);
+                    alert('Payment gateway error. Please try again.');
+                } finally {
+                    // Reset button after 2 seconds
+                    setTimeout(() => {
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 2000);
+                }
+            }, 500);
+        });
+
+        // Modal close functionality
+        document.querySelector('.close').addEventListener('click', closeModal);
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('successModal')) {
+                closeModal();
+            }
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            // Reset form after successful payment
+            document.getElementById('donationForm').reset();
+            selectedAmount = 10;
+            updateSelectedAmount();
+            document.querySelectorAll('.donation-option').forEach(opt => opt.classList.remove('selected'));
+            document.querySelector('.donation-option[data-amount="10"]').classList.add('selected');
+            document.querySelector('.custom-amount-group').style.display = 'none';
+        }
+
+        // Initialize first option as selected
+        document.querySelector('.donation-option[data-amount="10"]').classList.add('selected');
+        
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
